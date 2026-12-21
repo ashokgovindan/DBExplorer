@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DBExplorer/DBExplorer.csproj" />
+  <Project Path="DBExplorer.Tests/DBExplorer.Tests.csproj" />
+</Solution>
