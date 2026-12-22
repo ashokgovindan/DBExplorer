@@ -4,7 +4,10 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DBExplorer.Models;
 using DBExplorer.Services;
+<<<<<<< HEAD
 using Microsoft.Win32;
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
 
 namespace DBExplorer.ViewModels;
 
@@ -19,7 +22,10 @@ public partial class MainViewModel : ObservableObject
     private CancellationTokenSource? _scanCts;
     private CancellationTokenSource? _loadDbCts;
     private CancellationTokenSource? _dashboardCts;
+<<<<<<< HEAD
     private bool _suppressCheckPersistence;
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
 
     [ObservableProperty]
     private AppConfig _config;
@@ -28,6 +34,7 @@ public partial class MainViewModel : ObservableObject
     private string _searchText = string.Empty;
 
     [ObservableProperty]
+<<<<<<< HEAD
     private bool _showSelectedOnly;
 
     [ObservableProperty]
@@ -37,6 +44,11 @@ public partial class MainViewModel : ObservableObject
     private string _scanProgressText = string.Empty;
 
     [ObservableProperty]
+=======
+    private bool _isScanning;
+
+    [ObservableProperty]
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
     private bool _isLoadingDatabase;
 
     [ObservableProperty]
@@ -46,9 +58,12 @@ public partial class MainViewModel : ObservableObject
     private int _discoveredDatabaseCount;
 
     [ObservableProperty]
+<<<<<<< HEAD
     private int _selectedDatabaseCount;
 
     [ObservableProperty]
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
     private string _statusMessage = "Ready";
 
     [ObservableProperty]
@@ -91,10 +106,13 @@ public partial class MainViewModel : ObservableObject
         ? "No folder configured"
         : Config.ScanRootFolder;
 
+<<<<<<< HEAD
     public string SelectionSummaryBadge => DiscoveredDatabaseCount == 0
         ? "0 DB"
         : $"{SelectedDatabaseCount}/{DiscoveredDatabaseCount} DB";
 
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
     public event Action? OpenConfigRequested;
 
     public MainViewModel()
@@ -119,6 +137,7 @@ public partial class MainViewModel : ObservableObject
 
     public async Task InitializeAsync()
     {
+<<<<<<< HEAD
         // Cache-first startup: if we already scanned this folder previously, load instantaneously without rescanning!
         if (HasValidCacheForCurrentFolder())
         {
@@ -176,6 +195,15 @@ public partial class MainViewModel : ObservableObject
         {
             node.IsSelected = true;
             await SelectTreeNodeAsync(node);
+=======
+        if (HasScanFolderConfigured)
+        {
+            await ScanFolderAsync();
+        }
+        else
+        {
+            StatusMessage = "Configure a main scan folder in Settings to discover .accdb files.";
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
         }
     }
 
@@ -205,6 +233,7 @@ public partial class MainViewModel : ObservableObject
 
     public async Task ApplyConfigAsync(AppConfig updatedConfig)
     {
+<<<<<<< HEAD
         var folderChanged = !string.Equals(NormalizeFolder(Config.ScanRootFolder), NormalizeFolder(updatedConfig.ScanRootFolder), StringComparison.OrdinalIgnoreCase)
                             || Config.IncludeSubfolders != updatedConfig.IncludeSubfolders;
 
@@ -217,6 +246,13 @@ public partial class MainViewModel : ObservableObject
             updatedConfig.LastScannedAt = Config.LastScannedAt;
             updatedConfig.LastSelectedDatabasePath = Config.LastSelectedDatabasePath;
         }
+=======
+        var folderChanged = !string.Equals(Config.ScanRootFolder, updatedConfig.ScanRootFolder, StringComparison.OrdinalIgnoreCase)
+                            || Config.IncludeSubfolders != updatedConfig.IncludeSubfolders;
+
+        // Preserve saved per-database profiles when saving from ConfigWindow
+        updatedConfig.DatabaseProfiles = Config.DatabaseProfiles;
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
 
         Config = updatedConfig;
         _configService.Save(updatedConfig);
@@ -255,8 +291,11 @@ public partial class MainViewModel : ObservableObject
 
     partial void OnSearchTextChanged(string value) => ApplyTreeFilter();
 
+<<<<<<< HEAD
     partial void OnShowSelectedOnlyChanged(bool value) => ApplyTreeFilter();
 
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
     partial void OnTableSearchTextChanged(string value) => ApplyTableFilter();
 
     partial void OnTargetDateChanged(DateTime value)
@@ -267,6 +306,7 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
+<<<<<<< HEAD
     partial void OnSelectedDatabaseChanged(DatabaseFileInfo? value)
     {
         OnPropertyChanged(nameof(HasSelectedDatabase));
@@ -647,6 +687,8 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
     [RelayCommand]
     private void SetTargetDateToday() => TargetDate = DateTime.Today;
 
@@ -703,6 +745,7 @@ public partial class MainViewModel : ObservableObject
             existing.QueryColumnMappings = mappings;
         }
 
+<<<<<<< HEAD
         // Also sync tree checkbox & cache entry
         var cached = Config.CachedDatabases.FirstOrDefault(c =>
             c.FullPath.Equals(SelectedDatabase.FullPath, StringComparison.OrdinalIgnoreCase));
@@ -718,6 +761,9 @@ public partial class MainViewModel : ObservableObject
 
         _configService.Save(Config);
         RecalculateCounts();
+=======
+        _configService.Save(Config);
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
         RefreshSavedProfilesCollection();
         StatusMessage = $"Saved dashboard profile for '{CurrentProcessName}' (table [{SelectedTable.Name}]).";
     }
@@ -732,6 +778,7 @@ public partial class MainViewModel : ObservableObject
         IsDashboardMode = true;
         ErrorBanner = null;
 
+<<<<<<< HEAD
         // Only run on checked/selected databases — all unchecked databases are ignored!
         var selectedDbPaths = EnumerateDatabaseNodes(_allRootNodes)
             .Where(n => n.IsChecked)
@@ -741,11 +788,21 @@ public partial class MainViewModel : ObservableObject
         if (selectedDbPaths.Count == 0)
         {
             StatusMessage = "No databases are selected. Check at least one .accdb file in DB Explorer to include it in the dashboard.";
+=======
+        var dbPaths = CollectAllDatabasePaths(_allRootNodes);
+        if (dbPaths.Count == 0 && Config.DatabaseProfiles.Count == 0)
+        {
+            StatusMessage = "No .accdb databases discovered yet. Configure a scan folder first.";
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
             return;
         }
 
         Dashboard.IsGenerating = true;
+<<<<<<< HEAD
         Dashboard.ProgressText = $"Executing 3 template queries across {selectedDbPaths.Count} selected database(s)...";
+=======
+        Dashboard.ProgressText = $"Scanning and executing 3 template queries across {dbPaths.Count} database(s)...";
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
         StatusMessage = Dashboard.ProgressText;
 
         try
@@ -757,7 +814,11 @@ public partial class MainViewModel : ObservableObject
             });
 
             var snapshot = await _dashboardService.GenerateDashboardAsync(
+<<<<<<< HEAD
                 Config, selectedDbPaths, TargetDate, progress, ct);
+=======
+                Config, dbPaths, TargetDate, progress, ct);
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
 
             Dashboard.LoadSnapshot(snapshot);
             StatusMessage =
@@ -778,6 +839,7 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
+<<<<<<< HEAD
     [RelayCommand]
     private void DismissError() => ErrorBanner = null;
 
@@ -789,6 +851,8 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectionSummaryBadge));
     }
 
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
     private void RefreshSavedProfilesCollection()
     {
         SavedProfiles.Clear();
@@ -798,6 +862,7 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
+<<<<<<< HEAD
     private static IEnumerable<FileTreeNode> EnumerateDatabaseNodes(IEnumerable<FileTreeNode> nodes)
     {
         foreach (var node in nodes)
@@ -824,11 +889,213 @@ public partial class MainViewModel : ObservableObject
         => string.IsNullOrWhiteSpace(folder)
             ? string.Empty
             : folder.Trim().TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+=======
+    private static List<string> CollectAllDatabasePaths(IEnumerable<FileTreeNode> nodes)
+    {
+        var list = new List<string>();
+        void Walk(FileTreeNode n)
+        {
+            if (!n.IsFolder && !string.IsNullOrWhiteSpace(n.FullPath))
+                list.Add(n.FullPath);
+            foreach (var c in n.Children) Walk(c);
+        }
+        foreach (var root in nodes) Walk(root);
+        return list;
+    }
+
+    partial void OnSelectedDatabaseChanged(DatabaseFileInfo? value)
+    {
+        OnPropertyChanged(nameof(HasSelectedDatabase));
+        TableSearchText = string.Empty;
+        ApplyTableFilter();
+
+        if (value is null)
+        {
+            CurrentProcessName = string.Empty;
+            CurrentIncludeInDashboard = true;
+            SelectedTable = null;
+            return;
+        }
+
+        var profile = Config.DatabaseProfiles.FirstOrDefault(p =>
+            p.DatabasePath.Equals(value.FullPath, StringComparison.OrdinalIgnoreCase));
+
+        CurrentProcessName = !string.IsNullOrWhiteSpace(profile?.ProcessName)
+            ? profile.ProcessName
+            : DatabaseProfile.DeriveProcessName(value.FullPath);
+        CurrentIncludeInDashboard = profile?.IncludeInDashboard ?? true;
+
+        TableInfo? preferredTable = null;
+        if (!string.IsNullOrWhiteSpace(profile?.MainTableName))
+        {
+            preferredTable = FilteredTables.FirstOrDefault(t =>
+                t.Name.Equals(profile.MainTableName, StringComparison.OrdinalIgnoreCase));
+        }
+        preferredTable ??= FilteredTables.FirstOrDefault(t =>
+            t.Columns.Any(c => c.Name.Equals("RPA_ID", StringComparison.OrdinalIgnoreCase)))
+            ?? FilteredTables.FirstOrDefault();
+
+        SelectedTable = preferredTable;
+
+        // Apply saved column mappings if a profile exists
+        if (profile is not null)
+        {
+            foreach (var runner in QueryRunners)
+            {
+                if (profile.QueryColumnMappings.TryGetValue(runner.Template.Id, out var savedMap))
+                {
+                    runner.ApplySavedColumnMappings(savedMap);
+                }
+            }
+        }
+
+        SaveCurrentDatabaseProfileCommand.NotifyCanExecuteChanged();
+    }
+
+    partial void OnSelectedTableChanged(TableInfo? value)
+    {
+        OnPropertyChanged(nameof(HasSelectedTable));
+        var colNames = value?.Columns.Select(c => c.Name).ToList() ?? [];
+        foreach (var runner in QueryRunners)
+        {
+            runner.BindToTable(value?.Name, colNames);
+        }
+        RunAllQueriesCommand.NotifyCanExecuteChanged();
+    }
+
+    [RelayCommand]
+    private void OpenConfig() => OpenConfigRequested?.Invoke();
+
+    [RelayCommand]
+    public async Task ScanFolderAsync()
+    {
+        _scanCts?.Cancel();
+        _scanCts = new CancellationTokenSource();
+        var ct = _scanCts.Token;
+
+        ErrorBanner = null;
+
+        if (!HasScanFolderConfigured)
+        {
+            TreeNodes.Clear();
+            _allRootNodes = [];
+            DiscoveredDatabaseCount = 0;
+            StatusMessage = "Please select a valid scan folder in Configuration.";
+            return;
+        }
+
+        IsScanning = true;
+        StatusMessage = $"Scanning '{Config.ScanRootFolder}' for .accdb files...";
+
+        try
+        {
+            var result = await _scannerService.ScanAsync(Config.ScanRootFolder, Config.IncludeSubfolders, ct);
+            _allRootNodes = result.RootNodes;
+            DiscoveredDatabaseCount = result.TotalDatabases;
+            ApplyTreeFilter();
+
+            StatusMessage = result.TotalDatabases == 0
+                ? $"No .accdb files found in '{Config.ScanRootFolder}'."
+                : $"Found {result.TotalDatabases} database{(result.TotalDatabases == 1 ? "" : "s")}" +
+                  (result.Warnings.Count > 0 ? $" ({result.Warnings.Count} folder warning(s))" : ".");
+        }
+        catch (OperationCanceledException)
+        {
+            // Superseded by newer scan
+        }
+        catch (Exception ex)
+        {
+            ErrorBanner = $"Scan failed: {ex.Message}";
+            StatusMessage = "Scan error.";
+        }
+        finally
+        {
+            IsScanning = false;
+        }
+    }
+
+    public async Task SelectTreeNodeAsync(FileTreeNode? node)
+    {
+        if (node is null || node.IsFolder)
+            return;
+
+        _loadDbCts?.Cancel();
+        _loadDbCts = new CancellationTokenSource();
+        var ct = _loadDbCts.Token;
+
+        ErrorBanner = null;
+        IsLoadingDatabase = true;
+        StatusMessage = $"Loading '{node.Name}'...";
+
+        try
+        {
+            var dbInfo = await _databaseService.LoadDatabaseInfoAsync(node.FullPath, Config.PreferredProvider, ct);
+            SelectedDatabase = dbInfo;
+            StatusMessage = $"Loaded '{dbInfo.FileName}' — {dbInfo.TableCount} table{(dbInfo.TableCount == 1 ? "" : "s")} ({dbInfo.ProviderUsed}).";
+        }
+        catch (OperationCanceledException)
+        {
+            // Superseded
+        }
+        catch (Exception ex)
+        {
+            SelectedDatabase = null;
+            ErrorBanner = ex.Message;
+            StatusMessage = $"Failed to open '{node.Name}'.";
+        }
+        finally
+        {
+            IsLoadingDatabase = false;
+        }
+    }
+
+    private bool CanRunAllQueries() =>
+        !IsRunningAllQueries &&
+        SelectedDatabase is not null &&
+        SelectedTable is not null &&
+        QueryRunners.Count > 0;
+
+    [RelayCommand(CanExecute = nameof(CanRunAllQueries))]
+    private async Task RunAllQueriesAsync()
+    {
+        if (SelectedDatabase is null || SelectedTable is null)
+            return;
+
+        IsRunningAllQueries = true;
+        ErrorBanner = null;
+        StatusMessage = $"Running all {QueryRunners.Count} template queries on [{SelectedTable.Name}]...";
+
+        try
+        {
+            int succeeded = 0;
+            foreach (var runner in QueryRunners)
+            {
+                await runner.RunQueryAsync();
+                if (!runner.HasError) succeeded++;
+            }
+
+            ActiveQueryRunner ??= QueryRunners.FirstOrDefault();
+            StatusMessage = $"Completed {succeeded}/{QueryRunners.Count} queries on [{SelectedTable.Name}].";
+        }
+        finally
+        {
+            IsRunningAllQueries = false;
+            RunAllQueriesCommand.NotifyCanExecuteChanged();
+        }
+    }
+
+    [RelayCommand]
+    private void DismissError() => ErrorBanner = null;
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
 
     private void ApplyTreeFilter()
     {
         TreeNodes.Clear();
+<<<<<<< HEAD
         foreach (var node in FileScannerService.FilterTree(_allRootNodes, SearchText, ShowSelectedOnly))
+=======
+        foreach (var node in FileScannerService.FilterTree(_allRootNodes, SearchText))
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
         {
             TreeNodes.Add(node);
         }

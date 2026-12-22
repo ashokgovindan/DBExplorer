@@ -143,14 +143,21 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+<<<<<<< HEAD
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
                     <!-- App Title + Actions -->
                     <Border Grid.Row="0"
+<<<<<<< HEAD
                             Padding="14,10"
+=======
+                            Padding="14,12"
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                             BorderBrush="{StaticResource BorderBrushLight}"
                             BorderThickness="0,0,0,1">
                         <Grid>
@@ -161,16 +168,26 @@
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.Column="0" VerticalAlignment="Center">
+<<<<<<< HEAD
                                 <TextBlock Text="Databases"
                                            FontSize="15"
                                            FontWeight="Bold"
                                            Foreground="{StaticResource TextPrimaryBrush}" />
                                 <TextBlock Text="Check DBs to include; uncheck to ignore"
                                            FontSize="11"
+=======
+                                <TextBlock Text="DBExplorer"
+                                           FontSize="17"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" />
+                                <TextBlock Text="Access (.accdb) Explorer"
+                                           FontSize="11.5"
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                                            Foreground="{StaticResource TextMutedBrush}" />
                             </StackPanel>
 
                             <Button Grid.Column="1"
+<<<<<<< HEAD
                                     Content="+ File"
                                     ToolTip="Add a specific .accdb file directly without scanning"
                                     Style="{StaticResource SecondaryButton}"
@@ -186,6 +203,22 @@
                                     Padding="8,5"
                                     FontSize="11.5"
                                     Command="{Binding ScanFolderCommand}" />
+=======
+                                    Content="↻"
+                                    ToolTip="Rescan folder for .accdb files"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Padding="9,5"
+                                    FontSize="14"
+                                    Margin="0,0,6,0"
+                                    Command="{Binding ScanFolderCommand}" />
+
+                            <Button Grid.Column="2"
+                                    Content="⚙ Config"
+                                    ToolTip="Configure scan folder and 3 query templates"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Padding="10,5"
+                                    Command="{Binding OpenConfigCommand}" />
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                         </Grid>
                     </Border>
 
@@ -219,8 +252,12 @@
                                     CornerRadius="10"
                                     Padding="8,2"
                                     VerticalAlignment="Center">
+<<<<<<< HEAD
                                 <TextBlock Text="{Binding SelectionSummaryBadge}"
                                            ToolTip="Selected / Total discovered databases"
+=======
+                                <TextBlock Text="{Binding DiscoveredDatabaseCount, StringFormat={}{0} DB}"
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                                            FontSize="11"
                                            FontWeight="SemiBold"
                                            Foreground="{StaticResource PrimaryBrush}" />
@@ -229,7 +266,11 @@
                     </Border>
 
                     <!-- Tree Search Filter -->
+<<<<<<< HEAD
                     <Grid Grid.Row="2" Margin="10,8,10,4">
+=======
+                    <Grid Grid.Row="2" Margin="10,10,10,6">
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                         <TextBox Style="{StaticResource ModernTextBox}"
                                  Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBlock Text="Filter .accdb files or folders..."
@@ -241,6 +282,7 @@
                                    Visibility="{Binding SearchText, Converter={StaticResource EmptyToVis}}" />
                     </Grid>
 
+<<<<<<< HEAD
                     <!-- Selection Actions Toolbar -->
                     <Grid Grid.Row="3" Margin="10,2,10,6">
                         <Grid.ColumnDefinitions>
@@ -328,6 +370,18 @@
 
                     <!-- TreeView -->
                     <Grid Grid.Row="5">
+=======
+                    <!-- TreeView -->
+                    <Grid Grid.Row="3">
+                        <ProgressBar IsIndeterminate="True"
+                                     Height="3"
+                                     VerticalAlignment="Top"
+                                     Foreground="{StaticResource PrimaryBrush}"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}" />
+
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                         <TreeView x:Name="DatabaseTreeView"
                                   ItemsSource="{Binding TreeNodes}"
                                   BorderThickness="0"
@@ -338,7 +392,11 @@
                                 <Style TargetType="TreeViewItem">
                                     <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
                                     <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+<<<<<<< HEAD
                                     <Setter Property="Padding" Value="3,3" />
+=======
+                                    <Setter Property="Padding" Value="4,3" />
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                                     <Setter Property="Margin" Value="0,1" />
                                 </Style>
                             </TreeView.ItemContainerStyle>
@@ -348,11 +406,15 @@
                                     <Grid Margin="2,1">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
+<<<<<<< HEAD
                                             <ColumnDefinition Width="Auto" />
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
 
+<<<<<<< HEAD
                                         <!-- Include/Ignore Checkbox for .accdb files -->
                                         <CheckBox Grid.Column="0"
                                                   IsChecked="{Binding IsChecked, Mode=TwoWay}"
@@ -364,6 +426,11 @@
                                         <!-- Folder or DB Icon -->
                                         <TextBlock Grid.Column="1"
                                                    Margin="0,0,6,0"
+=======
+                                        <!-- Folder or DB Icon -->
+                                        <TextBlock Grid.Column="0"
+                                                   Margin="0,0,7,0"
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                                                    VerticalAlignment="Center"
                                                    FontSize="13">
                                             <TextBlock.Style>
@@ -375,6 +442,7 @@
                                                             <Setter Property="Text" Value="📁" />
                                                             <Setter Property="Foreground" Value="{StaticResource AmberBrush}" />
                                                         </DataTrigger>
+<<<<<<< HEAD
                                                         <MultiDataTrigger>
                                                             <MultiDataTrigger.Conditions>
                                                                 <Condition Binding="{Binding IsFolder}" Value="False" />
@@ -382,12 +450,18 @@
                                                             </MultiDataTrigger.Conditions>
                                                             <Setter Property="Opacity" Value="0.4" />
                                                         </MultiDataTrigger>
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                                                     </Style.Triggers>
                                                 </Style>
                                             </TextBlock.Style>
                                         </TextBlock>
 
+<<<<<<< HEAD
                                         <TextBlock Grid.Column="2"
+=======
+                                        <TextBlock Grid.Column="1"
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                                                    Text="{Binding Name}"
                                                    ToolTip="{Binding FullPath}"
                                                    VerticalAlignment="Center"
@@ -399,6 +473,7 @@
                                                         <DataTrigger Binding="{Binding IsFolder}" Value="True">
                                                             <Setter Property="FontWeight" Value="SemiBold" />
                                                         </DataTrigger>
+<<<<<<< HEAD
                                                         <MultiDataTrigger>
                                                             <MultiDataTrigger.Conditions>
                                                                 <Condition Binding="{Binding IsFolder}" Value="False" />
@@ -407,12 +482,18 @@
                                                             <Setter Property="Opacity" Value="0.45" />
                                                             <Setter Property="TextDecorations" Value="Strikethrough" />
                                                         </MultiDataTrigger>
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                                                     </Style.Triggers>
                                                 </Style>
                                             </TextBlock.Style>
                                         </TextBlock>
 
+<<<<<<< HEAD
                                         <Border Grid.Column="3"
+=======
+                                        <Border Grid.Column="2"
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                                                 Background="#F1F5F9"
                                                 CornerRadius="8"
                                                 Padding="6,1"

@@ -1,14 +1,19 @@
+<<<<<<< HEAD
 using System.Collections.Concurrent;
 using System.Data.OleDb;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Enumeration;
+=======
+using System.IO;
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
 using DBExplorer.Models;
 
 namespace DBExplorer.Services;
 
 public sealed class FileScannerService
 {
+<<<<<<< HEAD
     public sealed record ScanProgress(int FoldersScanned, int DatabasesFound, string CurrentFolder, bool UsedWindowsSearch);
 
     public sealed record ScanResult(
@@ -20,10 +25,14 @@ public sealed class FileScannerService
         List<string> Warnings);
 
     private readonly record struct RawEntry(string FullPath, long Length, bool IsDirectory);
+=======
+    public sealed record ScanResult(List<FileTreeNode> RootNodes, int TotalDatabases, List<string> Warnings);
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
 
     public Task<ScanResult> ScanAsync(
         string rootFolder,
         bool includeSubfolders,
+<<<<<<< HEAD
         IReadOnlyDictionary<string, bool>? previousSelectionMap = null,
         IProgress<ScanProgress>? progress = null,
         Action<FileTreeNode>? onCheckedChanged = null,
@@ -32,10 +41,17 @@ public sealed class FileScannerService
         return Task.Run(async () =>
         {
             var sw = Stopwatch.StartNew();
+=======
+        CancellationToken cancellationToken = default)
+    {
+        return Task.Run(() =>
+        {
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
             var warnings = new List<string>();
 
             if (string.IsNullOrWhiteSpace(rootFolder) || !Directory.Exists(rootFolder))
             {
+<<<<<<< HEAD
                 return new ScanResult([], [], 0, false, 0, warnings);
             }
 
@@ -307,10 +323,40 @@ public sealed class FileScannerService
         {
             Name = rootDisplayName,
             FullPath = normalizedRoot,
+=======
+                return new ScanResult([], 0, warnings);
+            }
+
+            var rootDirInfo = new DirectoryInfo(rootFolder);
+            var rootNode = ScanDirectory(rootDirInfo, includeSubfolders, warnings, cancellationToken);
+
+            if (rootNode is null)
+            {
+                return new ScanResult([], 0, warnings);
+            }
+
+            return new ScanResult([rootNode], rootNode.DatabaseCount, warnings);
+        }, cancellationToken);
+    }
+
+    private static FileTreeNode? ScanDirectory(
+        DirectoryInfo directory,
+        bool includeSubfolders,
+        List<string> warnings,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var folderNode = new FileTreeNode
+        {
+            Name = directory.Name,
+            FullPath = directory.FullName,
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
             IsFolder = true,
             IsExpanded = true
         };
 
+<<<<<<< HEAD
         var folderMap = new Dictionary<string, FileTreeNode>(StringComparer.OrdinalIgnoreCase)
         {
             [normalizedRoot] = rootNode
@@ -428,11 +474,85 @@ public sealed class FileScannerService
             return roots.ToList();
 
         var query = searchText?.Trim() ?? string.Empty;
+=======
+        var dbCount = 0;
+
+        try
+        {
+            var files = directory.EnumerateFiles("*.accdb", SearchOption.TopDirectoryOnly)
+                .OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase);
+
+            foreach (var file in files)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+
+                // Skip Access lock files or hidden temp files
+                if (file.Name.StartsWith("~$", StringComparison.Ordinal))
+                    continue;
+
+                folderNode.Children.Add(new FileTreeNode
+                {
+                    Name = file.Name,
+                    FullPath = file.FullName,
+                    IsFolder = false,
+                    FileSizeFormatted = DatabaseFileInfo.FormatBytes(file.Length)
+                });
+                dbCount++;
+            }
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            warnings.Add($"Skipped files in '{directory.FullName}': {ex.Message}");
+        }
+
+        if (includeSubfolders)
+        {
+            try
+            {
+                var subDirs = directory.EnumerateDirectories()
+                    .OrderBy(d => d.Name, StringComparer.OrdinalIgnoreCase);
+
+                foreach (var subDir in subDirs)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+
+                    var childNode = ScanDirectory(subDir, includeSubfolders, warnings, cancellationToken);
+                    if (childNode is not null && childNode.DatabaseCount > 0)
+                    {
+                        folderNode.Children.Add(childNode);
+                        dbCount += childNode.DatabaseCount;
+                    }
+                }
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+            {
+                warnings.Add($"Skipped folder '{directory.FullName}': {ex.Message}");
+            }
+        }
+
+        folderNode.DatabaseCount = dbCount;
+        return dbCount > 0 ? folderNode : null;
+    }
+
+    /// <summary>
+    /// Returns a filtered copy of the tree matching the search text.
+    /// </summary>
+    public static List<FileTreeNode> FilterTree(IEnumerable<FileTreeNode> roots, string? searchText)
+    {
+        if (string.IsNullOrWhiteSpace(searchText))
+            return roots.ToList();
+
+        var query = searchText.Trim();
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
         var filtered = new List<FileTreeNode>();
 
         foreach (var root in roots)
         {
+<<<<<<< HEAD
             var match = FilterNode(root, query, hasQuery, selectedOnly);
+=======
+            var match = FilterNode(root, query);
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
             if (match is not null)
                 filtered.Add(match);
         }
@@ -440,6 +560,7 @@ public sealed class FileScannerService
         return filtered;
     }
 
+<<<<<<< HEAD
     private static FileTreeNode? FilterNode(FileTreeNode node, string query, bool hasQuery, bool selectedOnly)
     {
         if (!node.IsFolder)
@@ -448,11 +569,22 @@ public sealed class FileScannerService
                 return null;
 
             return !hasQuery || node.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
+=======
+    private static FileTreeNode? FilterNode(FileTreeNode node, string query)
+    {
+        if (!node.IsFolder)
+        {
+            return node.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
                 ? node
                 : null;
         }
 
+<<<<<<< HEAD
         var folderMatches = hasQuery && node.Name.Contains(query, StringComparison.OrdinalIgnoreCase);
+=======
+        var folderMatches = node.Name.Contains(query, StringComparison.OrdinalIgnoreCase);
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
         var copy = new FileTreeNode
         {
             Name = node.Name,
@@ -464,10 +596,14 @@ public sealed class FileScannerService
         int dbCount = 0;
         foreach (var child in node.Children)
         {
+<<<<<<< HEAD
             var kept = folderMatches && !selectedOnly
                 ? child
                 : FilterNode(child, query, hasQuery && !folderMatches, selectedOnly);
 
+=======
+            var kept = folderMatches ? child : FilterNode(child, query);
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
             if (kept is not null)
             {
                 copy.Children.Add(kept);

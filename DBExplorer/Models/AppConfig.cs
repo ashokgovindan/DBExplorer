@@ -8,12 +8,15 @@ public sealed class AppConfig
     public List<QueryTemplate> QueryTemplates { get; set; } = CreateDefaultTemplates();
     public List<DatabaseProfile> DatabaseProfiles { get; set; } = [];
 
+<<<<<<< HEAD
     // Cached scan & selection persistence so the app does not rescan on startup
     public string LastScannedFolder { get; set; } = string.Empty;
     public DateTime? LastScannedAt { get; set; }
     public string LastSelectedDatabasePath { get; set; } = string.Empty;
     public List<CachedDatabaseEntry> CachedDatabases { get; set; } = [];
 
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
     public static AppConfig CreateDefault() => new()
     {
         ScanRootFolder = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
@@ -80,6 +83,7 @@ public sealed class QueryTemplate
         SqlTemplate = SqlTemplate
     };
 }
+<<<<<<< HEAD
 
 public sealed class CachedDatabaseEntry
 {
@@ -87,3 +91,5 @@ public sealed class CachedDatabaseEntry
     public long FileSizeBytes { get; set; }
     public bool IsSelected { get; set; } = true;
 }
+=======
+>>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
