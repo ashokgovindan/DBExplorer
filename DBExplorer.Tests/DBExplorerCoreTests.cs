@@ -122,16 +122,12 @@ public sealed class DBExplorerCoreTests
             Assert.Contains(expected, colNames);
         }
 
-<<<<<<< HEAD
         // Pick the latest received date in the sample DB so the test is deterministic on any calendar day
         var maxDateResult = await service.ExecuteQueryAsync(sampleDb, "Auto", "SELECT MAX([RPA_Received_Date]) FROM [RPA_Invoice_Queue]");
         Assert.True(maxDateResult.Success);
         var testDate = Convert.ToDateTime(maxDateResult.Data!.Rows[0][0]).Date;
 
         // Run all 3 default RPA query templates using smart auto-mapping for that date
-=======
-        // Run all 3 default RPA query templates using smart auto-mapping for Today
->>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
         var templates = AppConfig.CreateDefaultTemplates();
         var colList = mainTable.Columns.Select(c => c.Name).ToList();
 
@@ -147,11 +143,7 @@ public sealed class DBExplorerCoreTests
                 map[placeholders[i]] = matched!;
             }
 
-<<<<<<< HEAD
             var sql = QueryTemplateEngine.BuildSql(template.SqlTemplate, mainTable.Name, map, testDate);
-=======
-            var sql = QueryTemplateEngine.BuildSql(template.SqlTemplate, mainTable.Name, map, DateTime.Today);
->>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
             var res = await service.ExecuteQueryAsync(sampleDb, "Auto", sql);
             Assert.True(res.Success, $"{template.Name} failed: {res.ErrorMessage}\nSQL:\n{sql}");
             results.Add(res);
@@ -183,7 +175,6 @@ public sealed class DBExplorerCoreTests
 
         var dbPaths = Directory.GetFiles(sampleRoot, "*.accdb", SearchOption.AllDirectories);
         var config = AppConfig.CreateDefault();
-<<<<<<< HEAD
         var dbService = new AccessDatabaseService();
         var agg = new DashboardAggregationService(dbService);
 
@@ -194,11 +185,6 @@ public sealed class DBExplorerCoreTests
         var targetDate = Convert.ToDateTime(maxDateRes.Data!.Rows[0][0]).Date;
 
         var snapshot = await agg.GenerateDashboardAsync(config, dbPaths, targetDate);
-=======
-        var agg = new DashboardAggregationService(new AccessDatabaseService());
-
-        var snapshot = await agg.GenerateDashboardAsync(config, dbPaths, DateTime.Today);
->>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
 
         Assert.Empty(snapshot.Warnings);
         Assert.Equal(5, snapshot.DistinctBotCount);
@@ -215,7 +201,6 @@ public sealed class DBExplorerCoreTests
             Assert.InRange(p.CompletedRatio, 0.0, 1.0);
         });
     }
-<<<<<<< HEAD
 
     [Fact]
     public void BuildTreeFromEntries_PreservesSelectionAndFiltersIgnored()
@@ -280,6 +265,4 @@ public sealed class DBExplorerCoreTests
                 Directory.Delete(dir, recursive: true);
         }
     }
-=======
->>>>>>> d604d6c9ff85835c1fa15c47e25fe71992e09fee
 }
