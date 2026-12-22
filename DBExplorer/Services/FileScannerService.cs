@@ -59,8 +59,10 @@ public sealed class FileScannerService
             var foundFiles = new ConcurrentDictionary<string, long>(StringComparer.OrdinalIgnoreCase);
             bool usedWindowsSearch = false;
 
-            // Tier 1: Try Windows Search Index (near-instant on indexed local & shared folders, like Windows Explorer)
-            if (TryQueryWindowsSearchIndex(normalizedRoot, includeSubfolders, foundFiles, cancellationToken))
+            // Tier 1: Try Windows Search Index on STA thread (near-instant on indexed local & shared folders)
+            if (await StaTaskRunner.Default.RunAsync(
+                    () => TryQueryWindowsSearchIndex(normalizedRoot, includeSubfolders, foundFiles, cancellationToken),
+                    cancellationToken))
             {
                 usedWindowsSearch = true;
                 progress?.Report(new ScanProgress(1, foundFiles.Count, normalizedRoot, true));

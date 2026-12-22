@@ -20,7 +20,7 @@ public sealed class AccessDatabaseService
         string preferredProvider = "Auto",
         CancellationToken cancellationToken = default)
     {
-        return Task.Run(() =>
+        return StaTaskRunner.Default.RunAsync(() =>
         {
             if (!File.Exists(filePath))
                 throw new FileNotFoundException("Database file not found.", filePath);
@@ -132,7 +132,7 @@ public sealed class AccessDatabaseService
         string sql,
         CancellationToken cancellationToken = default)
     {
-        return Task.Run(() =>
+        return StaTaskRunner.Default.RunAsync(() =>
         {
             var sw = Stopwatch.StartNew();
             try
@@ -221,8 +221,16 @@ public sealed class AccessDatabaseService
 
         foreach (var provider in providersToTry)
         {
-            var connStr = $"Provider={provider};Data Source={filePath};Persist Security Info=False;";
-            var connection = new OleDbConnection(connStr);
+            var builder = new OleDbConnectionStringBuilder
+            {
+                Provider = provider,
+                DataSource = filePath
+            };
+            builder["Persist Security Info"] = false;
+            builder["Mode"] = "Share Deny None";
+            builder["OLE DB Services"] = -4; // Disable ACE OLEDB pooling to prevent ACECORE.DLL crashes
+
+            var connection = new OleDbConnection(builder.ConnectionString);
             try
             {
                 connection.Open();
